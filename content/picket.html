@@ -1,0 +1,144 @@
+---
+title: "Picket"
+seoTitle: "Picket — Fraud and API Abuse Defense for Fintechs"
+description: "Catch account takeovers, withdrawal races and API abuse, tuned to your traffic so real customers keep moving. Now in early access."
+url: "/products/picket/"
+banner:
+  text: 'Picket is in early access. We’re onboarding 2–3 fintech design partners at a reduced rate.'
+  link: "Apply now →"
+  href: "#apply"
+---
+
+<section class="hero hero--split" aria-labelledby="hero-h">
+  <div class="wrap hero__in">
+    <div>
+      <p class="label label--signal label--rule">Picket by ToughBred · Fraud and API abuse defense for fintechs</p>
+      <h1 class="display hero__title" id="hero-h" style="max-width: 14ch">Catch the attacks generic tools miss.</h1>
+      <p class="lede">Picket watches how your API is really used and flags account takeovers, withdrawal races, API abuse and fraud rings. It’s tuned to your platform’s traffic, so it stops attackers without blocking real customers.</p>
+      <div class="btn-row">
+        {{< button text="Apply to be a design partner" href="#apply" arrow="↓" >}}
+        {{< button text="See how it works" href="#how" variant="ghost" >}}
+      </div>
+    </div>
+    {{< hero-art "picket" >}}
+  </div>
+</section>
+
+<section class="section section--steel" aria-labelledby="problem-h">
+  <div class="wrap grid">
+    <div class="span-6 stack">
+      {{< marker "01" >}}
+      <h2 class="h2" id="problem-h">Your engineers own security. Attackers know it.</h2>
+    </div>
+    <p class="lede muted span-5 start-8 reveal" style="align-self: end">Most growing fintechs can’t afford a full security team, so backend engineers carry security on top of everything else. Attacks that show up clearly in your traffic go unnoticed until the money is gone.</p>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="generic-h">
+  <div class="wrap grid">
+    <div class="span-5 stack">
+      {{< marker "02" >}}
+      <h2 class="h2" id="generic-h">Every fintech has quirks. Generic rules don’t know yours.</h2>
+    </div>
+    <p class="span-6 start-7 reveal" style="align-self: end; font-size: var(--step-1); line-height: 1.6; color: var(--c-muted-dark)">A standard bot detector might flag users who hit too many missing pages. But if your own app still calls old endpoints, it flags your real customers too. Detection that isn’t tuned to your platform either misses attacks or blocks good users. <span class="signal" style="color: var(--c-bone)">Picket learns your normal first, then watches for what isn’t.</span></p>
+  </div>
+</section>
+
+<section class="section section--light on-light" aria-labelledby="catch-h">
+  <div class="wrap">
+    <div class="stack" style="max-width: 40rem">
+      {{< marker "03" >}}
+      <h2 class="h2" id="catch-h">Built for the ways fintechs actually get attacked.</h2>
+    </div>
+    <div class="groups">
+      <div class="group reveal">
+        <h3><svg viewBox="0 0 20 22" aria-hidden="true" focusable="false"><polygon points="10,0 19.5,5.5 19.5,16.5 10,22 0.5,16.5 0.5,5.5" fill="currentColor"/></svg> API and business-logic abuse</h3>
+        <ul role="list">
+          <li>Credential stuffing and OTP brute force</li>
+          <li>Account and ID enumeration</li>
+          <li>Withdrawal races: duplicate or simultaneous payout requests</li>
+          <li>Parameter tampering: negative amounts, swapped currencies, edited fees</li>
+        </ul>
+      </div>
+      <div class="group reveal">
+        <h3><svg viewBox="0 0 20 22" aria-hidden="true" focusable="false"><polygon points="10,0 19.5,5.5 19.5,16.5 10,22 0.5,16.5 0.5,5.5" fill="currentColor"/></svg> Fraud and account takeover</h3>
+        <ul role="list">
+          <li>New device, then changed payout details, then a withdrawal</li>
+          <li>Sudden spikes in payout count or value</li>
+          <li>Funds cycled in and out with little real activity</li>
+          <li>Device farms: many accounts on one device, or emulators</li>
+        </ul>
+      </div>
+      <div class="group reveal">
+        <h3><svg viewBox="0 0 20 22" aria-hidden="true" focusable="false"><polygon points="10,0 19.5,5.5 19.5,16.5 10,22 0.5,16.5 0.5,5.5" fill="currentColor"/></svg> Active hacking</h3>
+        <ul role="list">
+          <li>Endpoint scanning and probing, minus your app’s own known calls</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="how" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="stack">
+      {{< marker "04" >}}
+      <h2 class="h2" id="how-h">Collect. Detect. Respond.</h2>
+    </div>
+    {{< include "picket-flow" >}}
+    <ol class="flow-steps" role="list">
+      <li class="reveal"><strong>Collect.</strong> A lightweight SDK in your backend, plus a small web and mobile snippet for device fingerprinting. Sensitive data is redacted on your servers before anything leaves. Prefer not to add code yet? We can start from your logs.</li>
+      <li class="reveal"><strong>Detect.</strong> We map your endpoints (login, OTP, money in, money out, profile changes) and run fintech-specific detectors tuned to your traffic. Every rule starts in shadow mode, watching without acting, until it’s proven accurate on your data.</li>
+      <li class="reveal"><strong>Respond.</strong> Each finding comes with a confidence score, the evidence and a recommended action, sent to Slack or email. For high-confidence attacks, Picket can trigger actions through your own secure webhook: block an IP, require an extra OTP, end a session or pause payouts for a user.</li>
+    </ol>
+  </div>
+</section>
+
+<section class="section section--steel" aria-labelledby="trust-h">
+  <div class="wrap">
+    <div class="stack" style="max-width: 44rem">
+      {{< marker "05" >}}
+      <h2 class="h2" id="trust-h">Your data stays yours. Your customers stay in control.</h2>
+    </div>
+    <ul class="ledger" role="list" style="margin-top: var(--space-2xl)">
+      <li class="reveal"><h3 class="ledger__lead">Redacted at source.</h3><p class="ledger__text">Names, account numbers, card data, BVN/NIN and tokens are removed or hashed in your environment. Raw personal data never reaches us.</p></li>
+      <li class="reveal"><h3 class="ledger__lead">Fails open.</h3><p class="ledger__text">If Picket is slow or unavailable, your traffic carries on as normal.</p></li>
+      <li class="reveal"><h3 class="ledger__lead">You own every block.</h3><p class="ledger__text">Picket recommends. Your systems act, through your own webhook, on rules you’ve approved.</p></li>
+      <li class="reveal"><h3 class="ledger__lead">Fully auditable.</h3><p class="ledger__text">Every verdict and action records its evidence, rule version and time.</p></li>
+      <li class="reveal"><h3 class="ledger__lead">Built with data protection in mind.</h3><p class="ledger__text">Picket is designed to follow the Nigeria Data Protection Act 2023. Personal data is minimised and redacted on your servers, we act only on your instructions, and we sign a data processing agreement with every client before go-live.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="who-h">
+  <div class="wrap grid">
+    <div class="span-6 stack">
+      {{< marker "06" >}}
+      <h2 class="h2" id="who-h">Made for fintechs that move money.</h2>
+    </div>
+    <p class="lede muted span-5 start-8 reveal" style="align-self: end">Wallets, lending, remittance, payments and crypto on/off-ramps, especially teams with real transaction volume and no dedicated security team. If you’ve had a recent incident, near-miss or fraud spike, Picket is built for you.</p>
+  </div>
+</section>
+
+<section class="section section--light on-light section--tight" aria-labelledby="start-h">
+  <div class="wrap">
+    <h2 class="label label--signal" id="start-h">Getting started</h2>
+    <div class="offers">
+      {{< offer name="API Abuse Assessment" term=`2–4 weeks` body="We install Picket in shadow mode, map your endpoints, study your traffic and report the abuse already happening, with a rule pack tuned to your platform." >}}
+      {{< offer name="Managed Protection" term="monthly" body="Picket alerts and acts on attacks in real time, with monthly tuning reviews and incident support." >}}
+    </div>
+    <p class="trust-note">Go SDK available now. Node, Laravel and Python on request. Log-based setup if you’d rather start without code changes.</p>
+  </div>
+</section>
+
+{{< cta heading="Find out who’s abusing your API right now." body="Start with a shadow-mode assessment. Picket watches, blocks nothing, and shows you the abuse already happening on your platform." button="Apply to be a design partner" href="#apply" >}}
+
+<section class="section" id="apply" aria-labelledby="apply-h" tabindex="-1">
+  <div class="wrap apply">
+    <div class="apply__intro stack">
+      <h3 class="h2" id="apply-h">Become a Picket design partner</h3>
+      <p class="lede muted">Get early access at a reduced rate, in exchange for feedback and a case study once we’ve proven results together.</p>
+    </div>
+    <div class="apply__form">{{< picket-form >}}</div>
+  </div>
+</section>

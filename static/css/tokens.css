@@ -1,0 +1,93 @@
+/* =====================================================================
+   ToughBred design tokens
+   Source of truth: branding/brand-guideline.pdf (v1.0, Nov 2026).
+   Values marked "derived" are not in the brand book; they were chosen
+   to meet WCAG 2.2 AA against the brand grounds.
+   ===================================================================== */
+
+@font-face { font-family: "Space Grotesk"; src: url("/fonts/space-grotesk-var.woff2") format("woff2"); font-weight: 300 700; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-var.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+@font-face { font-family: "Inter"; src: url("/fonts/inter-arrows.woff2") format("woff2"); font-weight: 100 900; font-display: swap; unicode-range: U+2190-2199; }
+@font-face { font-family: "JetBrains Mono"; src: url("/fonts/jetbrains-mono-var.woff2") format("woff2"); font-weight: 100 800; font-display: swap; }
+
+/* Metric-matched fallbacks keep layout shift near zero while fonts load */
+@font-face { font-family: "Space Grotesk Fallback"; src: local("Arial"); size-adjust: 104%; ascent-override: 92%; descent-override: 27%; line-gap-override: 0%; }
+@font-face { font-family: "Inter Fallback"; src: local("Arial"); size-adjust: 107.5%; ascent-override: 90%; descent-override: 22.4%; line-gap-override: 0%; }
+
+:root {
+  /* ---- Colour: brand palette (p.06) ---- */
+  --c-forge: #0E1216;        /* primary ground, "the iron" */
+  --c-steel: #161C22;        /* surfaces */
+  --c-slate: #3E5368;        /* secondary; lines only on dark (2.4:1) */
+  --c-signal: #6FA8DC;       /* brand colour; 7.4:1 on forge */
+  --c-deep-signal: #2F6DA6;  /* blue on light; 5.1:1 on cloud */
+  --c-bone: #E9EDF1;         /* primary text on dark; 16:1 */
+  --c-cloud: #F5F7FA;        /* light ground */
+  --c-white: #FFFFFF;
+
+  /* Status (p.06: dashboards/alerts only, always with a label). Sampled from PDF — confirm. */
+  --c-healthy: #49C298;
+  --c-degraded: #EDBD64;
+  --c-critical: #EC7762;
+
+  /* ---- Colour: derived ---- */
+  --c-muted-dark: #9AA7B4;     /* secondary text on forge 7.7:1, on steel 7.0:1 */
+  --c-line-dark: #232C36;      /* hairlines on forge */
+  --c-line-dark-strong: #5A6E84; /* UI borders on dark, ≥3:1 */
+  --c-muted-light: #4A5968;    /* secondary text on cloud 6.7:1 */
+  --c-line-light: #D5DCE3;     /* hairlines on cloud */
+  --c-line-light-strong: #7A8896; /* UI borders on light, ≥3:1 */
+  --c-error-dark: #F08C7B;     /* critical tint for text on dark, 7.6:1 */
+  --c-error-light: #B8412E;    /* critical shade for text on light, 5.1:1 */
+  --c-shell-faint: #18202A;    /* oversized decorative shell on forge */
+
+  /* ---- Type (p.07) ---- */
+  --font-display: "Space Grotesk", "Space Grotesk Fallback", Arial, sans-serif;
+  --font-body: "Inter", "Inter Fallback", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", Menlo, Consolas, monospace;
+
+  /* Fluid scale, 360px → 1600px */
+  --step--1: 0.8125rem;                                  /* 13px mono labels */
+  --step-0: clamp(1rem, 0.97rem + 0.15vw, 1.0625rem);    /* 16→17 body */
+  --step-1: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);     /* lede */
+  --step-2: clamp(1.25rem, 1.12rem + 0.55vw, 1.625rem);  /* h3 */
+  --step-3: clamp(1.5rem, 1.2rem + 1.4vw, 2.5rem);       /* statements */
+  --step-4: clamp(2rem, 1.25rem + 3.2vw, 4.25rem);       /* h2 */
+  --step-5: clamp(2.5rem, 0.9rem + 6.8vw, 7.25rem);      /* display */
+
+  --lh-tight: 0.98;
+  --lh-heading: 1.06;
+  --lh-body: 1.6;
+  --track-display: -0.045em;
+  --track-heading: -0.03em;
+  --track-label: 0.06em;
+
+  /* ---- Space ---- */
+  --space-3xs: 0.25rem;
+  --space-2xs: 0.5rem;
+  --space-xs: 0.75rem;
+  --space-s: 1rem;
+  --space-m: 1.5rem;
+  --space-l: 2rem;
+  --space-xl: clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  --space-2xl: clamp(3rem, 2rem + 4vw, 5.5rem);
+  --space-section: clamp(4.5rem, 2.5rem + 8vw, 9rem);
+  --space-section-tight: clamp(3.5rem, 2rem + 6vw, 6.5rem);
+
+  --gutter: clamp(1.25rem, 4.5vw, 5rem);
+  --max: 90rem;
+  --col-gap: clamp(1rem, 2.2vw, 2.5rem);
+
+  /* ---- Shape ----
+     The mark has square ends and sharp joins, so components do too.
+     The chamfer follows the hexagon's 30° facet. */
+  --radius: 0;
+  --chamfer: 1.5rem;
+  --border-shell: 3px;  /* heavy rule, echoes the shell stroke */
+
+  /* ---- Motion ---- */
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur-fast: 150ms;
+  --dur: 250ms;
+  --dur-slow: 4s;
+}

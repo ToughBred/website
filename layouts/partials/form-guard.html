@@ -1,0 +1,7 @@
+{{- /*
+  Spam guards, checked by the form relay (relay/worker.js):
+  - "fax": a honeypot. Hidden from people and screen readers, so only bots fill it in.
+  - "_t":  set by site.js to the time the page loaded; submissions faster than a few seconds are bots.
+*/ -}}
+<div class="hp" aria-hidden="true"><label>Fax number <input type="text" name="fax" tabindex="-1" autocomplete="off"></label></div>
+<input type="hidden" name="_t" value="">

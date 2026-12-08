@@ -1,0 +1,9 @@
+{{- /*
+  Home hero honeycomb: slate grid fading in from the right (masked), with the lit cells on an
+  unmasked layer so they stay at full strength. Brand p.08: one or two cells lit, never more.
+*/ -}}
+{{- $base := dict "w" 760 "h" 680 "r" 30 "aspect" "xMaxYMin slice" -}}
+<div class="hero__comb" aria-hidden="true">
+  <div class="hero__grid">{{ partial "honeycomb.html" (merge $base (dict "id" "hero-comb" "opacity" 0.75)) }}</div>
+  {{ partial "honeycomb.html" (merge $base (dict "id" "hero-lit" "grid" false "class" "hero__lit" "lit" (slice (slice 10 7)) "ring" (slice (slice 12 3)))) }}
+</div>

@@ -1,0 +1,6 @@
+{{- /* One "Ways to work with us" row. Dict: name, term (HTML), body (HTML), price (HTML) */ -}}
+<div class="offer reveal">
+  <div><h3 class="offer__name">{{ .name }}</h3>{{ with .term }}<p class="offer__term">{{ . | safeHTML }}</p>{{ end }}</div>
+  <p class="offer__body">{{ .body | safeHTML }}</p>
+  <p class="offer__price">{{ .price | safeHTML }}</p>
+</div>

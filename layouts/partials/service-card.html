@@ -1,0 +1,7 @@
+{{- /* Chamfered service card. Dict: n, title, body, link, href */ -}}
+<article class="card reveal">
+  <span class="card__n" aria-hidden="true">{{ .n }}</span>
+  <h3 class="h3 card__title">{{ .title }}</h3>
+  <p class="card__body">{{ .body | safeHTML }}</p>
+  <a class="link card__link" href="{{ .href }}">{{ .link }}</a>
+</article>

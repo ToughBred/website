@@ -1,0 +1,5 @@
+{{- /* {{< honeycomb id="x" w="760" h="680" r="30" lit="10,3" ring="13,1" >}}  — cells as "col,row;col,row" */ -}}
+{{- $parse := dict -}}
+{{- $lit := slice }}{{ with .Get "lit" }}{{ range split . ";" }}{{ $xy := split . "," }}{{ $lit = $lit | append (slice (slice (int (index $xy 0)) (int (index $xy 1)))) }}{{ end }}{{ end -}}
+{{- $ring := slice }}{{ with .Get "ring" }}{{ range split . ";" }}{{ $xy := split . "," }}{{ $ring = $ring | append (slice (slice (int (index $xy 0)) (int (index $xy 1)))) }}{{ end }}{{ end -}}
+{{- partial "honeycomb.html" (dict "id" (.Get "id") "w" (int (.Get "w")) "h" (int (.Get "h")) "r" (float (.Get "r")) "stroke" (.Get "stroke") "opacity" (.Get "opacity") "aspect" (.Get "aspect") "lit" $lit "ring" $ring) -}}

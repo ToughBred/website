@@ -1,0 +1,31 @@
+{{- /*
+  Brand honeycomb (p.08): slate lines, one or two cells lit, never more.
+  Dict: id (unique), w, h (viewBox), r (cell radius), stroke (colour), opacity,
+        lit (slice of [col,row] filled Signal Blue), ring (slice of [col,row] outlined), gap (slice of [col,row] knocked out, dashed: "down"), aspect (preserveAspectRatio),
+        grid (bool, default true; false = draw only the lit/ring cells, for an unmasked overlay layer), class
+  Cell (col,row) centre: x = col·w + (row odd ? w/2 : 0), y = row·1.5r
+*/ -}}
+{{- $r := float .r }}{{ $cw := mul $r 1.7320508 }}{{ $half := div $cw 2 -}}
+{{- $stroke := .stroke | default "#3E5368" }}{{ $op := .opacity | default 1 -}}
+<svg{{ with .class }} class="{{ . }}"{{ end }} viewBox="0 0 {{ .w }} {{ .h }}" preserveAspectRatio="{{ .aspect | default "xMaxYMin slice" }}" aria-hidden="true" focusable="false">
+  {{- if ne .grid false }}
+  <defs><pattern id="{{ .id }}" width="{{ printf "%.2f" $cw }}" height="{{ mul $r 3 }}" patternUnits="userSpaceOnUse"><path d="M{{ printf "%.2f" $half }} {{ div $r 2 }}L{{ printf "%.2f" $cw }} {{ $r }}V{{ mul $r 2 }}L{{ printf "%.2f" $half }} {{ mul $r 2.5 }}L0 {{ mul $r 2 }}V{{ $r }}ZM{{ printf "%.2f" $half }} 0V{{ div $r 2 }}M{{ printf "%.2f" $half }} {{ mul $r 2.5 }}V{{ mul $r 3 }}" fill="none" stroke="{{ $stroke }}" stroke-width="1" stroke-opacity="{{ $op }}" vector-effect="non-scaling-stroke"/></pattern></defs>
+  <rect width="{{ .w }}" height="{{ .h }}" fill="url(#{{ .id }})"/>
+  {{- end }}
+  {{- range .lit }}
+  {{- $c := index . 0 }}{{ $row := index . 1 -}}
+  {{- $cx := add (mul $c $cw) (cond (modBool $row 2) 0 $half) }}{{ $cy := mul $row (mul $r 1.5) }}
+  <polygon class="lit" points="{{ partial "hexpoints.html" (dict "cx" $cx "cy" $cy "r" $r) }}" fill="#6FA8DC"/>
+  {{- end }}
+  {{- range .ring }}
+  {{- $c := index . 0 }}{{ $row := index . 1 -}}
+  {{- $cx := add (mul $c $cw) (cond (modBool $row 2) 0 $half) }}{{ $cy := mul $row (mul $r 1.5) }}
+  <polygon points="{{ partial "hexpoints.html" (dict "cx" $cx "cy" $cy "r" (sub $r 1)) }}" fill="none" stroke="#6FA8DC" stroke-width="2"/>
+  {{- end }}
+  {{- range .gap }}
+  {{- $c := index . 0 }}{{ $row := index . 1 -}}
+  {{- $cx := add (mul $c $cw) (cond (modBool $row 2) 0 $half) }}{{ $cy := mul $row (mul $r 1.5) }}
+  <polygon points="{{ partial "hexpoints.html" (dict "cx" $cx "cy" $cy "r" (add $r 1)) }}" fill="#0E1216"/>
+  <polygon points="{{ partial "hexpoints.html" (dict "cx" $cx "cy" $cy "r" (sub $r 3)) }}" fill="none" stroke="#F08C7B" stroke-width="1.5" stroke-dasharray="4 5"/>
+  {{- end }}
+</svg>

@@ -1,0 +1,2 @@
+{{- /* Inlines a master logo SVG from branding/ (mounted at assets/brand). Arg: path under svg/, e.g. "horizontal/toughbred-horizontal-dark-bg.svg" */ -}}
+{{- with resources.Get (printf "brand/%s" .) }}{{ .Content | safeHTML }}{{ end -}}

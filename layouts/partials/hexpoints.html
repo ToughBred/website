@@ -1,0 +1,4 @@
+{{- /* Returns "x,y ..." for a pointy-top hexagon. Dict: cx, cy, r */ -}}
+{{- $cx := float .cx }}{{ $cy := float .cy }}{{ $r := float .r }}{{ $h := mul $r 0.8660254 -}}
+{{- $pts := slice (printf "%.2f,%.2f" $cx (sub $cy $r)) (printf "%.2f,%.2f" (add $cx $h) (sub $cy (div $r 2))) (printf "%.2f,%.2f" (add $cx $h) (add $cy (div $r 2))) (printf "%.2f,%.2f" $cx (add $cy $r)) (printf "%.2f,%.2f" (sub $cx $h) (add $cy (div $r 2))) (printf "%.2f,%.2f" (sub $cx $h) (sub $cy (div $r 2))) -}}
+{{- return (delimit $pts " ") -}}

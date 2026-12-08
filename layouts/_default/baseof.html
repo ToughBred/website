@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="en-GB" class="no-js">
+<head>
+{{- partial "head.html" . }}
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  {{- with .Params.banner }}{{ partial "banner.html" . }}{{ end }}
+  {{- partial "header.html" . }}
+  <main id="main" tabindex="-1">
+    {{- block "main" . }}{{ end }}
+  </main>
+  {{- partial "footer.html" . }}
+  <script src="/js/site.js" defer></script>
+</body>
+</html>

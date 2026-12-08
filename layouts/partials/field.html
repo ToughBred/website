@@ -1,0 +1,21 @@
+{{- /*
+  Labelled form field with inline error slot.
+  Dict: name, label, type (text|email|select|textarea), required (bool), options (slice), placeholder, autocomplete, inputmode, error
+*/ -}}
+{{- $id := printf "f-%s" .name -}}
+{{- $type := .type | default "text" -}}
+{{- $err := .error | default (cond (eq $type "email") "Enter an email address like name@company.com." (cond (eq $type "select") "Choose an option." "Please fill this in.")) -}}
+<div class="field">
+  <label class="field__label" for="{{ $id }}">{{ .label }}{{ if not .required }} <span class="field__opt">(optional)</span>{{ end }}</label>
+  {{- if eq $type "select" }}
+  <select class="field__input" id="{{ $id }}" name="{{ .name }}"{{ if .required }} required{{ end }} aria-describedby="{{ $id }}-err">
+    <option value="">Select…</option>
+    {{- range .options }}<option>{{ . }}</option>{{ end }}
+  </select>
+  {{- else if eq $type "textarea" }}
+  <textarea class="field__input" id="{{ $id }}" name="{{ .name }}"{{ with .placeholder }} placeholder="{{ . }}"{{ end }}{{ if .required }} required{{ end }} aria-describedby="{{ $id }}-err"></textarea>
+  {{- else }}
+  <input class="field__input" id="{{ $id }}" name="{{ .name }}" type="{{ $type }}"{{ with .inputmode }} inputmode="{{ . }}"{{ end }}{{ with .autocomplete }} autocomplete="{{ . }}"{{ end }}{{ with .placeholder }} placeholder="{{ . }}"{{ end }}{{ if .required }} required{{ end }} aria-describedby="{{ $id }}-err">
+  {{- end }}
+  <p class="field__error" id="{{ $id }}-err" data-msg="{{ $err }}" hidden></p>
+</div>

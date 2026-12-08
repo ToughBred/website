@@ -1,0 +1,2 @@
+{{- $p := .Params -}}
+{{- partial "product-plate.html" (merge $p (dict "external" (eq (.Get "external") "true"))) -}}

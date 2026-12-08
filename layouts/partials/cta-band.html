@@ -1,0 +1,13 @@
+{{- /* Closing call to action. Dict: heading, body (HTML, optional), button, href, id */ -}}
+<section class="section section--signal on-signal cta" aria-labelledby="{{ .id | default "cta-h" }}">
+  <div class="cta__comb">{{ partial "honeycomb.html" (dict "id" (printf "%s-comb" (.id | default "cta")) "w" 700 "h" 420 "r" 30 "stroke" "#0E1216" "opacity" 0.22) }}</div>
+  <div class="wrap cta__in">
+    <div class="stack" style="--flow: var(--space-m)">
+      <h2 class="h2" id="{{ .id | default "cta-h" }}">{{ .heading | safeHTML }}</h2>
+      {{ with .body }}<p class="lede cta__body">{{ . | safeHTML }}</p>{{ end }}
+    </div>
+    <div class="cta__aside">
+      <a class="btn btn--ink" href="{{ .href }}">{{ .button }} <span class="btn__arrow" aria-hidden="true">→</span></a>
+    </div>
+  </div>
+</section>

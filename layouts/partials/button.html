@@ -1,0 +1,2 @@
+{{- /* Button link. Dict: text, href, variant (primary|ghost|ink), arrow ("→"|"↓"|""), block (bool), external (bool) */ -}}
+<a class="btn btn--{{ .variant | default "primary" }}{{ if .block }} btn--block{{ end }}" href="{{ .href }}"{{ if .external }} target="_blank" rel="noopener"{{ end }}>{{ .text }}{{ with .arrow }} <span class="btn__arrow" aria-hidden="true">{{ . }}</span>{{ end }}{{ if .external }}<span class="visually-hidden"> (opens in a new tab)</span>{{ end }}</a>

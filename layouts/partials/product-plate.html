@@ -1,0 +1,17 @@
+{{- /* Product plate. Dict: name, mark (picket|gymportal), body (HTML), tag, link (text link) or button (button-style), href, external (bool),
+   level ("2" = top-level plate on the Products page: h2 heading and no scroll reveal, as it is the page's main content) */ -}}
+<article class="plate{{ if ne .level "2" }} reveal{{ end }}">
+  <div class="plate__head">
+    <span class="plate__mark">
+      {{- if eq .mark "picket" }}{{ with resources.Get "products/picket-mark-on-dark.svg" }}{{ .Content | safeHTML }}{{ end }}
+      {{- else if eq .mark "gymportal" }}<picture><source srcset="/images/products/gymportal-mark.webp" type="image/webp"><img src="/images/products/gymportal-mark.png" width="48" height="48" alt="GymPortal logo"></picture>{{ end -}}
+    </span>
+    <div>
+      {{ if eq .level "2" }}<h2 class="h3">{{ .name }}</h2>{{ else }}<h3 class="h3">{{ .name }}</h3>{{ end }}
+      <span class="plate__by">by ToughBred</span>
+    </div>
+  </div>
+  {{ with .tag }}<p><span class="tag">{{ . }}</span></p>{{ end }}
+  <p class="plate__body">{{ .body | safeHTML }}</p>
+  <a class="{{ if .button }}btn btn--ghost{{ else }}link{{ end }} plate__link" href="{{ .href }}"{{ if .external }} target="_blank" rel="noopener"{{ end }}>{{ .button | default .link }}{{ if .external }}<span class="visually-hidden"> (opens in a new tab)</span>{{ end }}</a>
+</article>

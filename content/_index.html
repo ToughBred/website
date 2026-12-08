@@ -1,0 +1,288 @@
+---
+title: "Home"
+seoTitle: "ToughBred — Platform stability, SRE and security"
+description: "We help growing platforms stop losing customers to downtime and security incidents, with SRE, DevOps, observability and security."
+---
+
+<section class="hero hero--comb" aria-labelledby="hero-h">
+  {{< hero-comb >}}
+  <div class="wrap">
+    <p class="label label--signal hero__eyebrow">
+      <span class="status-dot" aria-hidden="true"></span>Stability engineering
+      for growing platforms
+    </p>
+    <h1 class="display hero__title" id="hero-h">
+      <span class="line"
+        >Your customers don’t leave over missing features.</span
+      >
+      <span class="line">They leave when things break.</span>
+    </h1>
+    <div class="hero__lede">
+      <p class="lede measure">
+        ToughBred helps post-MVP teams stop losing customers to downtime, failed
+        transactions and security incidents. We bring SRE, DevOps, observability
+        and security that fit the way you already work.
+      </p>
+      <div class="btn-row">
+        {{< button text=`Book a stability review` href="/contact/" >}}
+        {{< button text=`See what we do` href="#what-we-do" variant="ghost" >}}
+      </div>
+      <p class="hero__trust">
+        Built by engineers who run production fintech systems: payments, crypto
+        custody and high-traffic APIs.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="problem-h">
+  <div class="wrap grid">
+    <div class="span-5 sticky stack">
+      {{< marker "01" >}}
+      <h2 class="h2" id="problem-h">Growth exposes every weak spot.</h2>
+      <p class="lede muted measure">
+        What held up at 1,000 users starts to crack at 100,000. Your customers
+        notice before your dashboards do.
+      </p>
+    </div>
+    <div class="span-6 start-7">
+      <ul class="rows" role="list">
+        <li class="reveal">
+          Transactions fail at peak hours, and support tickets pile up.
+        </li>
+        <li class="reveal">
+          You find out about outages from customers, not your own alerts.
+        </li>
+        <li class="reveal">
+          Every deploy feels like a gamble, so you ship less.
+        </li>
+        <li class="reveal">
+          After an attack, new security rules lock out your good customers too.
+        </li>
+        <li class="reveal">
+          Nobody can say how reliable the platform really is, in numbers.
+        </li>
+        <li class="reveal">
+          Your infrastructure bill keeps growing faster than your users.
+        </li>
+      </ul>
+      <p class="statement reveal" style="margin-top: var(--space-xl)">
+        Each of these costs you customers and revenue.
+        <span class="signal">Every one of them is fixable.</span>
+      </p>
+    </div>
+  </div>
+</section>
+
+<section
+  class="section section--light on-light"
+  id="what-we-do"
+  aria-labelledby="do-h"
+>
+  <div class="wrap">
+    <div class="stack">
+      {{< marker "02" >}}
+      <h2 class="h2" id="do-h" style="max-width: 17ch">
+        One goal: a platform your customers can count on.
+      </h2>
+    </div>
+    <div class="core">
+      <svg
+        class="core__lines"
+        viewBox="0 0 100 100"
+        preserveAspectRatio="none"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <line
+          x1="0"
+          y1="25"
+          x2="100"
+          y2="25"
+          stroke="#3E5368"
+          vector-effect="non-scaling-stroke"
+        />
+        <line
+          x1="0"
+          y1="75"
+          x2="100"
+          y2="75"
+          stroke="#3E5368"
+          vector-effect="non-scaling-stroke"
+        />
+      </svg>
+      {{< service-card n="01" title=`Platform Stability` body=`We bring in
+      DevOps practices, observability and reliability targets tied to your
+      business, so you catch problems before your customers do.` link=`Make my
+      platform stable →` href="/platform-stability/" >}}
+      {{< service-card n="02"
+      title=`Security Partnership` body=`Security that stops attackers without
+      punishing real users. We keep up with new threats and apply what matters
+      to your platform before attackers get there.` link=`Get a security partner
+      →` href="/security-partnership/" >}}
+      <div class="core__hex">{{< include "core-hex" >}}</div>
+      {{< service-card n="03" title=`Build from Day One` body=`Starting out? We
+      build your product with AI-assisted, spec-driven development, with DevOps,
+      observability and security in place from the first commit.` link=`Build it
+      right →` href="/build-from-day-one/" >}}
+      {{< service-card n="04" title=`Infrastructure Cost Reduction` body=`Paying more for infrastructure than your traffic needs? We find the waste and cut your bill without putting stability at risk.` link=`Check my infrastructure costs →` href="/infrastructure-cost-reduction/" >}}
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="products-h">
+  <div class="wrap grid">
+    <div class="span-5 stack">
+      {{< marker "03" >}}
+      <h2 class="h2" id="products-h">
+        We build our own products to the same standard.
+      </h2>
+      <p class="lede muted measure">
+        Alongside our services, we design and run our own software, held to the
+        same bar for stability and security we bring to clients.
+      </p>
+    </div>
+    <div class="span-7">
+      <div class="plates">
+        {{< product-plate name="Picket" mark="picket" body=`Fraud and API abuse
+        defense for fintechs. Picket catches account takeovers, withdrawal races
+        and API abuse, tuned to your own traffic so real customers aren’t
+        blocked.` link=`Meet Picket →` href="/products/picket/" >}}
+        {{< product-plate name="GymPortal" mark="gymportal" body=`Gym management
+        software that helps automate how you manage members, staff, branches,
+        membership subscription` link=`Visit gymportal.app ↗`
+        href="https://gymportal.app" external="true" >}}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section section--steel" aria-labelledby="who-h">
+  <div class="wrap">
+    <div class="stack">
+      {{< marker "04" >}}
+      <h2 class="h2" id="who-h" style="max-width: 20ch">
+        Built for teams past the MVP stage, and those about to get there.
+      </h2>
+    </div>
+    <dl class="defs" style="margin-top: var(--space-2xl)">
+      <div class="reveal">
+        <dt>Growing platforms feeling the strain.</dt>
+        <dd>
+          Fintechs and other products with real users, real money and rising
+          churn from instability.
+        </dd>
+      </div>
+      <div class="reveal">
+        <dt>Teams recovering from an attack.</dt>
+        <dd>
+          You tightened security after an incident, and now customers find the
+          product hard to use.
+        </dd>
+      </div>
+      <div class="reveal">
+        <dt>Founders starting out.</dt>
+        <dd>
+          You want to build fast with AI without creating the outage or breach
+          you’ll pay for later.
+        </dd>
+      </div>
+    </dl>
+  </div>
+</section>
+
+<section class="section section--light on-light" aria-labelledby="how-h">
+  <div class="wrap">
+    <div class="stack">
+      {{< marker "05" >}}
+      <h2 class="h2" id="how-h" style="max-width: 16ch">
+        From firefighting to calm, in four steps.
+      </h2>
+    </div>
+    <div class="steps-wrap">
+      {{< include "calm-wave" >}}
+      <ol class="steps" role="list">
+        <li class="reveal">
+          <span class="steps__n" aria-hidden="true">01</span
+          ><strong>Assess.</strong>
+          <p>
+            We review your platform, incidents and customer complaints to find
+            what breaks and what it costs you.
+          </p>
+        </li>
+        <li class="reveal">
+          <span class="steps__n" aria-hidden="true">02</span
+          ><strong>Agree on what matters.</strong>
+          <p>
+            Together we define the few reliability measures that track your
+            business, like successful payments, not server CPU.
+          </p>
+        </li>
+        <li class="reveal">
+          <span class="steps__n" aria-hidden="true">03</span
+          ><strong>Fix and embed.</strong>
+          <p>
+            We work alongside your engineers to close the biggest gaps first,
+            and build the practices that keep them closed.
+          </p>
+        </li>
+        <li class="reveal">
+          <span class="steps__n" aria-hidden="true">04</span
+          ><strong>Hand over and stay close.</strong>
+          <p>
+            Your team owns the dashboards, runbooks and pipelines. We stay on as
+            a partner if you want us.
+          </p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="section" aria-labelledby="why-h">
+  <div class="wrap">
+    <div class="stack">
+      {{< marker "06" >}}
+      <h2 class="h2" id="why-h" style="max-width: 19ch">
+        Stability isn’t a side service for us. It’s the whole point.
+      </h2>
+    </div>
+    <ul class="ledger" role="list" style="margin-top: var(--space-2xl)">
+      <li class="reveal">
+        <h3 class="ledger__lead">We measure what your business measures.</h3>
+        <p class="ledger__text">
+          Reliability targets tied to customers and revenue, not vanity metrics.
+        </p>
+      </li>
+      <li class="reveal">
+        <h3 class="ledger__lead">Security that fits how you operate.</h3>
+        <p class="ledger__text">
+          Protection that doesn’t add friction for your real customers.
+        </p>
+      </li>
+      <li class="reveal">
+        <h3 class="ledger__lead">We teach as we build.</h3>
+        <p class="ledger__text">
+          Your team leaves every engagement stronger, not dependent on us.
+        </p>
+      </li>
+      <li class="reveal">
+        <h3 class="ledger__lead">AI-assisted, human-accountable.</h3>
+        <p class="ledger__text">
+          We use AI to move fast. Experienced engineers review and own every
+          change.
+        </p>
+      </li>
+      <li class="reveal">
+        <h3 class="ledger__lead">Fintech-grade by habit.</h3>
+        <p class="ledger__text">
+          We’ve run systems where a failed request means someone’s money is
+          stuck.
+        </p>
+      </li>
+    </ul>
+  </div>
+</section>
+
+{{< cta id="final-cta" heading=`Find out what’s costing you customers.`
+body=`Start with a free stability check. We'll take a quick, high-level look at your platform, flag where it's most likely to break, and point you to what we'd fix first. No commitment, no sales pitch.` button=`Book a stability review` href="/contact/" >}}
