@@ -1,0 +1,6 @@
+# Hugo templates and content: Prettier treats {{< shortcodes >}} as text and re-wraps them,
+# splitting "quoted" parameters across lines, which Hugo can't parse. Keep it off these files.
+content/
+layouts/
+public/
+resources/

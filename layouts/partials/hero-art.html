@@ -1,0 +1,50 @@
+{{- /*
+  Decorative hero artwork, built from the brand hexagon. Arg: kind
+    shells    — Security: defence in depth (nested shells around a lit core)
+    construct — Build: a shell being drawn over its construction lines (for light grounds)
+    rightsize — Cost Reduction: a dashed "planned" shell, arrows in, a solid shell sized to need
+    symbol    — About: the brand symbol (the name sits in the header beside it)
+    picket    — Picket: the product mark
+*/ -}}
+{{- $k := . -}}
+<div class="hero__art" aria-hidden="true">
+{{- if eq $k "shells" }}
+  <svg viewBox="0 0 400 460" focusable="false">
+    <polygon points="{{ partial "hexpoints.html" (dict "cx" 200 "cy" 230 "r" 214) }}" fill="none" stroke="#232C36" stroke-width="6"/>
+    <polygon points="{{ partial "hexpoints.html" (dict "cx" 200 "cy" 230 "r" 158) }}" fill="none" stroke="#3E5368" stroke-width="7"/>
+    <polygon points="{{ partial "hexpoints.html" (dict "cx" 200 "cy" 230 "r" 102) }}" fill="none" stroke="#E9EDF1" stroke-width="9" stroke-linejoin="miter"/>
+    <polygon class="lit" points="{{ partial "hexpoints.html" (dict "cx" 200 "cy" 230 "r" 42) }}" fill="#6FA8DC"/>
+  </svg>
+{{- else if eq $k "construct" }}
+  <svg viewBox="0 0 420 460" focusable="false">
+    <g fill="none" stroke="#7A8896" stroke-width="1" stroke-dasharray="4 6">
+      <circle cx="210" cy="230" r="180"/>
+      <line x1="210" y1="20" x2="210" y2="440"/>
+      <line x1="10" y1="230" x2="410" y2="230"/>
+      <polygon points="{{ partial "hexpoints.html" (dict "cx" 210 "cy" 230 "r" 180) }}"/>
+    </g>
+    {{- /* four of six sides drawn solid: under construction */}}
+    <path d="M210 50 L365.88 140 L365.88 320 L210 410 L54.12 320" fill="none" stroke="#0E1216" stroke-width="22" stroke-linejoin="miter"/>
+    <g fill="#0E1216">
+      <rect x="49" y="135" width="10" height="10"/><rect x="49" y="315" width="10" height="10"/><rect x="205" y="45" width="10" height="10"/>
+    </g>
+    <polygon class="lit" points="{{ partial "hexpoints.html" (dict "cx" 210 "cy" 230 "r" 34) }}" fill="#2F6DA6"/>
+  </svg>
+{{- else if eq $k "rightsize" }}
+  {{- /* dashed outer shell = the scale you planned for; solid shell = the scale you have */}}
+  <svg viewBox="0 0 400 460" focusable="false">
+    <polygon points="{{ partial "hexpoints.html" (dict "cx" 200 "cy" 230 "r" 214) }}" fill="none" stroke="#5A6E84" stroke-width="2" stroke-dasharray="8 10"/>
+    <g fill="none" stroke="#6FA8DC" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="200" y1="32" x2="200" y2="94"/><polyline points="209,80 200,94 191,80"/>
+      <line x1="371.5" y1="329" x2="317.8" y2="298"/><polyline points="325.4,312.8 317.8,298 334.4,297.2"/>
+      <line x1="28.5" y1="329" x2="82.2" y2="298"/><polyline points="65.6,297.2 82.2,298 74.6,312.8"/>
+    </g>
+    <polygon points="{{ partial "hexpoints.html" (dict "cx" 200 "cy" 230 "r" 122) }}" fill="none" stroke="#E9EDF1" stroke-width="9" stroke-linejoin="miter"/>
+    <polygon class="lit" points="{{ partial "hexpoints.html" (dict "cx" 200 "cy" 230 "r" 44) }}" fill="#6FA8DC"/>
+  </svg>
+{{- else if eq $k "symbol" }}
+  <div class="symbol-art">{{ partial "logo.html" "symbol/toughbred-symbol-dark-bg.svg" }}</div>
+{{- else if eq $k "picket" }}
+  <div class="symbol-art" style="max-width: 12rem">{{ with resources.Get "products/picket-mark-on-dark.svg" }}{{ .Content | safeHTML }}{{ end }}</div>
+{{- end }}
+</div>

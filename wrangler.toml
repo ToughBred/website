@@ -1,0 +1,23 @@
+# Cloudflare Worker that hosts the whole site: the Hugo build (public/) as static assets,
+# plus the form relay at /api/form. Deploy with `make deploy`; full guide in relay/README.md.
+# The Slack webhook is NOT set here. It is a secret: `npx wrangler secret put SLACK_WEBHOOK_URL`.
+name = "toughbred-website"
+main = "relay/worker.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+not_found_handling = "404-page"   # unknown URLs get public/404.html with a 404 status
+run_worker_first = ["/api/*"]     # only /api/* runs code; every other URL is served straight from public/
+
+[vars]
+# Sites allowed to post the forms. Add your workers.dev address while testing before the domain is live.
+ALLOWED_ORIGINS = "https://toughbred.com,https://www.toughbred.com"
+
+# Serve the site on your own domain. The domain must already be in your Cloudflare account.
+# Uncomment once it is (see relay/README.md › Your domain).
+routes = [
+  { pattern = "toughbred.com", custom_domain = true },
+  { pattern = "www.toughbred.com", custom_domain = true },
+]

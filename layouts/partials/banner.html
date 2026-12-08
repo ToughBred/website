@@ -1,0 +1,8 @@
+{{- /* Thin announcement banner above the header. Dict: text (HTML), link, href */ -}}
+<div class="banner" role="region" aria-label="Announcement">
+  <div class="wrap banner__in">
+    <span class="status-dot" aria-hidden="true"></span>
+    <p>{{ .text | safeHTML }}</p>
+    {{ with .link }}<a class="link" href="{{ $.href }}">{{ . }}</a>{{ end }}
+  </div>
+</div>

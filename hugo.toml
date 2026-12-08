@@ -1,0 +1,74 @@
+baseURL = "https://toughbred.com/"
+locale = "en-GB"
+title = "ToughBred"
+disableKinds = ["taxonomy", "term", "RSS"]
+enableRobotsTXT = true
+# Content lives in content/*.html; branding/ and docs/ are source material, not site output.
+ignoreFiles = ["\\.DS_Store$"]
+
+[params]
+  # Where both forms POST: the form relay (relay/worker.js), served by the site's own Cloudflare
+  # Worker on this same domain (wrangler.toml, relay/README.md). It forwards submissions to Slack.
+  # Never put the Slack webhook URL here: this value is public.
+  formEndpoint = "/api/form"
+  email = "support@toughbred.com"
+  legalName = "ToughBred Technologies Ltd"
+  [params.social]
+    linkedin = "https://www.linkedin.com/company/107959239"
+    x = "https://x.com/ToughBred"
+    github = "https://github.com/ToughBred"
+  gymportalURL = "https://gymportal.app"
+  description = "We help growing platforms stop losing customers to downtime and security incidents, with SRE, DevOps, observability and security."
+
+[markup.goldmark.renderer]
+  unsafe = true
+
+[minify]
+  minifyOutput = true
+
+[module]
+  [[module.mounts]]
+    source = "content"
+    target = "content"
+  [[module.mounts]]
+    source = "static"
+    target = "static"
+  [[module.mounts]]
+    source = "layouts"
+    target = "layouts"
+  [[module.mounts]]
+    source = "branding/ToughBred-logo-pack/svg"
+    target = "assets/brand"
+  [[module.mounts]]
+    source = "static/images/products"
+    target = "assets/products"
+
+# Main navigation (labels from docs/WEBSITE-COPY.md)
+[[menus.main]]
+  name = "Stability"
+  pageRef = "/platform-stability"
+  weight = 10
+[[menus.main]]
+  name = "Security"
+  pageRef = "/security-partnership"
+  weight = 20
+[[menus.main]]
+  name = "Build"
+  pageRef = "/build-from-day-one"
+  weight = 30
+[[menus.main]]
+  name = "Cost Reduction"
+  pageRef = "/infrastructure-cost-reduction"
+  weight = 40
+[[menus.main]]
+  name = "Products"
+  pageRef = "/products"
+  weight = 50
+[[menus.main]]
+  name = "About"
+  pageRef = "/about"
+  weight = 60
+
+# Content pages are hand-written HTML (content/*.html), so allow that format.
+[security]
+  allowContent = ['^text/html$', '^text/markdown$']

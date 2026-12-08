@@ -1,0 +1,30 @@
+{{- /* Long-form legal pages (content/privacy.md, content/terms.md): short hero, then a
+     contents list (sticky on desktop) beside the text. The contents come from the page's H2s. */ -}}
+{{ define "main" }}
+<section class="hero hero--short" aria-labelledby="hero-h">
+  <div class="wrap">
+    <p class="label label--signal label--rule label--section">Legal</p>
+    <h1 class="display legal__title" id="hero-h">{{ .Title }}</h1>
+    {{- with .Params.updated }}
+    <p class="legal__meta muted">Last updated: <time datetime="{{ time.Format "2006-01-02" . }}">{{ time.Format "2 January 2006" . }}</time></p>
+    {{- end }}
+  </div>
+</section>
+
+<section class="section section--light on-light legal">
+  <div class="wrap grid">
+    <nav class="legal__toc span-3" aria-labelledby="toc-h">
+      <h2 class="label" id="toc-h">On this page</h2>
+      <ol role="list">
+        {{- range .Fragments.Headings }}
+        {{- if eq .Level 2 }}<li><a href="#{{ .ID }}">{{ .Title | safeHTML }}</a></li>{{ end }}
+        {{- range .Headings }}{{ if eq .Level 2 }}<li><a href="#{{ .ID }}">{{ .Title | safeHTML }}</a></li>{{ end }}{{ end }}
+        {{- end }}
+      </ol>
+    </nav>
+    <article class="prose span-8 start-5">
+      {{ .Content }}
+    </article>
+  </div>
+</section>
+{{ end }}

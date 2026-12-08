@@ -1,0 +1,3 @@
+{{- /* Success + error messages for a form; shown by site.js. Dict: ok (HTML), err (HTML) */ -}}
+<div class="form__status form__status--ok" role="status" tabindex="-1" hidden><span class="form__status-label">Sent</span>{{ .ok | safeHTML }}</div>
+<div class="form__status form__status--err" role="alert" tabindex="-1" hidden><span class="form__status-label">Not sent</span>{{ .err | safeHTML }}</div>

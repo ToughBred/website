@@ -1,0 +1,22 @@
+{{- $current := . -}}
+{{- $section := "" -}}
+{{- if eq .RelPermalink "/products/picket/" }}{{ $section = "/products/" }}{{ end -}}
+<header class="site-header">
+  <div class="wrap">
+    <div class="site-header__in">
+      <a class="site-header__logo" href="/" aria-label="ToughBred home">{{ partial "logo.html" "horizontal/toughbred-horizontal-dark-bg.svg" }}</a>
+      <nav class="nav" aria-label="Main">
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-controls="nav-panel"><span class="nav__toggle-bars" aria-hidden="true"></span>Menu</button>
+        <div class="nav__panel" id="nav-panel">
+          <ul class="nav__list" role="list">
+            {{- range site.Menus.main }}
+            {{- $active := or (eq $current.RelPermalink .URL) (eq $section .URL) }}
+            <li><a href="{{ .URL }}"{{ if $active }} aria-current="page"{{ end }}>{{ .Name }}</a></li>
+            {{- end }}
+          </ul>
+          <a class="btn btn--primary btn--sm nav__cta" href="/contact/">Book a review</a>
+        </div>
+      </nav>
+    </div>
+  </div>
+</header>

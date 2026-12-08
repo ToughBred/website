@@ -1,0 +1,16 @@
+{{- /* Markdown tables (legal pages). Each cell carries its column name in data-label,
+     so on narrow screens the CSS can stack rows as labelled blocks. */ -}}
+{{- $heads := slice }}
+{{- range (index .THead 0) }}{{ $heads = $heads | append (.Text | plainify) }}{{ end -}}
+<table>
+  <thead>
+    {{- range .THead }}
+    <tr>{{ range . }}<th scope="col">{{ .Text }}</th>{{ end }}</tr>
+    {{- end }}
+  </thead>
+  <tbody>
+    {{- range .TBody }}
+    <tr>{{ range $i, $c := . }}<td data-label="{{ index $heads $i }}">{{ $c.Text }}</td>{{ end }}</tr>
+    {{- end }}
+  </tbody>
+</table>

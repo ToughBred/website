@@ -1,0 +1,15 @@
+{{ define "main" }}
+{{- $base := dict "w" 760 "h" 680 "r" 30 "aspect" "xMaxYMin slice" -}}
+<section class="hero hero--comb lost" aria-labelledby="hero-h">
+  <div class="hero__comb" aria-hidden="true">
+    <div class="hero__grid">{{ partial "honeycomb.html" (merge $base (dict "id" "lost-comb" "opacity" 0.75)) }}</div>
+    {{ partial "honeycomb.html" (merge $base (dict "id" "lost-gap" "grid" false "class" "hero__lit" "gap" (slice (slice 11 5)))) }}
+  </div>
+  <div class="wrap">
+    <p class="label label--signal label--rule">404</p>
+    <h1 class="display hero__title" id="hero-h"><span class="line">This page is down.</span> <span class="line">The rest of the site isn’t.</span></h1>
+    <p class="lede" style="margin-top: var(--space-m)">The page you’re looking for doesn’t exist or has moved.</p>
+    <div class="btn-row" style="margin-top: var(--space-l)">{{ partial "button.html" (dict "text" "Back to home" "href" "/" "arrow" "→") }}</div>
+  </div>
+</section>
+{{ end }}

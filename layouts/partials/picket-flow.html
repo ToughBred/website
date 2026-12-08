@@ -1,0 +1,49 @@
+{{- /*
+  Picket: Collect → Detect → Respond. Decorative; the numbered list below it carries the content.
+  Requests enter left, pass the redaction gate on the customer's side, meet the detector
+  (dashed outer shell = shadow mode), then fan out to an alert and a webhook.
+*/ -}}
+{{- $y := 180 -}}
+<figure class="flow" aria-hidden="true">
+  <svg viewBox="0 0 1200 340" focusable="false">
+    {{- /* the customer's boundary: everything left of the gate stays on their servers */}}
+    <rect x="0" y="40" width="372" height="280" fill="#161C22"/>
+    <line x1="372" y1="40" x2="372" y2="320" stroke="#3E5368" stroke-width="1" stroke-dasharray="3 7"/>
+
+    <g fill="none" stroke="#3E5368" stroke-width="2">
+      <path d="M0 110 C70 110 90 180 140 180"/>
+      <path d="M0 180 H140"/>
+      <path d="M0 250 C70 250 90 180 140 180"/>
+      <path d="M260 180 H540"/>
+      <path d="M660 180 H880"/>
+      <path d="M1000 180 C1060 180 1070 110 1140 110"/>
+      <path d="M1000 180 C1060 180 1070 250 1140 250"/>
+    </g>
+
+    {{- /* packets travel behind the nodes */}}
+    <rect class="packet" width="10" height="10" x="-5" y="-5" fill="#6FA8DC" style="offset-path: path('M0 110 C70 110 90 180 140 180 H880 C1000 180 1060 180 1070 140 C1080 115 1100 110 1140 110')"/>
+    <rect class="packet packet--2" width="10" height="10" x="-5" y="-5" fill="#6FA8DC" style="offset-path: path('M0 250 C70 250 90 180 140 180 H880 C1000 180 1060 180 1070 220 C1080 245 1100 250 1140 250')"/>
+
+    {{- /* Collect */}}
+    <polygon points="{{ partial "hexpoints.html" (dict "cx" 200 "cy" $y "r" 62) }}" fill="#0E1216" stroke="#E9EDF1" stroke-width="4"/>
+    <g fill="#9AA7B4"><rect x="176" y="168" width="48" height="4"/><rect x="176" y="178" width="34" height="4"/><rect x="176" y="188" width="42" height="4"/></g>
+
+    {{- /* redaction gate: a narrow slot in a wall, on the customer's side of the line */}}
+    <g fill="#6FA8DC"><rect x="318" y="96" width="10" height="70"/><rect x="318" y="194" width="10" height="70"/></g>
+
+    {{- /* Detect: lit core inside a dashed shadow-mode shell */}}
+    <polygon points="{{ partial "hexpoints.html" (dict "cx" 600 "cy" $y "r" 100) }}" fill="none" stroke="#9AA7B4" stroke-width="2" stroke-dasharray="6 9"/>
+    <polygon class="lit" points="{{ partial "hexpoints.html" (dict "cx" 600 "cy" $y "r" 62) }}" fill="#6FA8DC"/>
+
+    {{- /* Respond */}}
+    <polygon points="{{ partial "hexpoints.html" (dict "cx" 940 "cy" $y "r" 62) }}" fill="#0E1216" stroke="#E9EDF1" stroke-width="4"/>
+    <path d="M916 180 h40 m-14 -14 l14 14 l-14 14" fill="none" stroke="#E9EDF1" stroke-width="4" stroke-linecap="square"/>
+    <g fill="#0E1216" stroke="#E9EDF1" stroke-width="3"><rect x="1140" y="98" width="24" height="24"/><rect x="1140" y="238" width="24" height="24"/></g>
+
+    <g fill="#E9EDF1" text-anchor="middle">
+      <text x="200" y="300">Collect</text>
+      <text x="600" y="320">Detect</text>
+      <text x="940" y="300">Respond</text>
+    </g>
+  </svg>
+</figure>

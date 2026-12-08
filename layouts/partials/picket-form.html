@@ -1,0 +1,22 @@
+{{- /* Picket design partner form. Posts to params.formEndpoint. Copy: docs/WEBSITE-COPY.md › Picket › Design partner form */ -}}
+<form class="form" action="{{ site.Params.formEndpoint }}" method="post" data-validate>
+  <input type="hidden" name="form" value="picket-design-partner">
+  {{ partial "form-guard.html" . }}
+  <div class="form__row">
+    {{ partial "field.html" (dict "name" "name" "label" "Your name" "required" true "autocomplete" "name") }}
+    {{ partial "field.html" (dict "name" "email" "label" "Work email" "type" "email" "required" true "autocomplete" "email") }}
+  </div>
+  {{ partial "field.html" (dict "name" "company" "label" "Company and website" "required" true "autocomplete" "organization") }}
+  <div class="form__row">
+    {{ partial "field.html" (dict "name" "platform" "label" "What does your platform do?" "type" "select" "required" true "options" (slice "Wallet" "Lending" "Remittance" "Payments" "Crypto on/off-ramp" "Other")) }}
+    {{ partial "field.html" (dict "name" "language" "label" "Backend language" "type" "select" "required" true "options" (slice "Go" "Node.js" "PHP/Laravel" "Python" "Other")) }}
+  </div>
+  {{ partial "field.html" (dict "name" "security" "label" "Who handles security today?" "type" "select" "required" true "options" (slice "Backend engineers" "SRE/DevOps" "Dedicated security team" "Nobody yet")) }}
+  {{ partial "field.html" (dict "name" "notes" "label" "Anything we should know?" "type" "textarea" "required" false "placeholder" "e.g. We saw a spike in failed logins last month") }}
+  {{- $mail := printf `<a href="mailto:%[1]s">%[1]s</a>` site.Params.email }}
+  {{ partial "form-status.html" (dict
+      "ok" (replace `Thanks for applying. We’ll be in touch within 24 working hours to set up a short call.` "EMAIL_LINK" $mail)
+      "err" (replace `Something went wrong sending your message. Please try again, or email us at EMAIL_LINK.` "EMAIL_LINK" $mail)) }}
+  <p class="form__consent muted">By submitting, you agree to our <a href="/privacy/">Privacy Policy</a>.</p>
+  <div><button class="btn btn--primary" type="submit">Apply <span class="btn__arrow" aria-hidden="true">→</span></button></div>
+</form>

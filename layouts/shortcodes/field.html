@@ -1,0 +1,2 @@
+{{- $opts := slice }}{{ with .Get "options" }}{{ range split . "|" }}{{ $opts = $opts | append (trim . " ") }}{{ end }}{{ end -}}
+{{- partial "field.html" (merge .Params (dict "required" (ne (.Get "required") "false") "options" $opts)) -}}
